@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sumitmahato-dev.github.io/mahato-games/sitemap.xml
