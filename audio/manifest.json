@@ -1,0 +1,23 @@
+{
+  "files": [
+    "neta-fall-line.mp3",
+    "neta-jump.mp3",
+    "neta-coin.mp3",
+    "neta-shout.mp3",
+    "neta-laugh.mp3",
+    "neta-slideAlt.mp3",
+    "neta-warning.mp3",
+    "neta-run.mp3",
+    "neta-land.mp3",
+    "neta-lane.mp3",
+    "neta-slide.mp3",
+    "neta-crash.mp3",
+    "neta-splat.mp3",
+    "neta-fail.mp3",
+    "neta-siren.mp3",
+    "neta-record.mp3",
+    "neta-over.mp3"
+  ],
+  "voice": "Approved synthetic Hindi take 1, humanized. No real-person clone.",
+  "music": "Original procedural 150 BPM mono 16-bar loop in neta.html"
+}
