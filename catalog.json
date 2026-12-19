@@ -1,0 +1,56 @@
+[
+  {
+    "id": "chai",
+    "name": "Chai Sky",
+    "tagline": "Sip. Fly. Repeat.",
+    "emoji": "☕",
+    "url": "chai.html",
+    "bestKey": "mahato.v1.chai",
+    "order": 1
+  },
+  {
+    "id": "pop",
+    "name": "Goof Pop",
+    "tagline": "Catch the chaos.",
+    "emoji": "🤪",
+    "url": "pop.html",
+    "bestKey": "mahato.v1.pop",
+    "order": 2
+  },
+  {
+    "id": "match",
+    "name": "Face Twins",
+    "tagline": "Trust your noodle.",
+    "emoji": "🙃",
+    "url": "match.html",
+    "bestKey": "mahato.v1.match",
+    "order": 3
+  },
+  {
+    "id": "drone",
+    "name": "DRONE STRIKE",
+    "tagline": "Aim. Zap. Repeat.",
+    "emoji": "🛸",
+    "url": "drone.html",
+    "bestKey": "mahato.v1.drone",
+    "order": 4
+  },
+  {
+    "id": "neta",
+    "name": "Neta Run",
+    "tagline": "Big promises. Tiny potholes.",
+    "emoji": "🏃",
+    "url": "neta.html",
+    "bestKey": "mahato.v1.neta",
+    "order": 5
+  },
+  {
+    "id": "blaster",
+    "name": "Mato Blaster",
+    "tagline": "Swarm. Combo. Boss.",
+    "emoji": "🚀",
+    "url": "blaster.html",
+    "bestKey": "mato_blaster_best",
+    "order": 6
+  }
+]
