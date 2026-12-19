@@ -4,6 +4,7 @@
     "name": "Chai Sky",
     "tagline": "Sip. Fly. Repeat.",
     "emoji": "☕",
+    "image": "",
     "url": "chai.html",
     "bestKey": "mahato.v1.chai",
     "order": 1
@@ -13,6 +14,7 @@
     "name": "Goof Pop",
     "tagline": "Catch the chaos.",
     "emoji": "🤪",
+    "image": "",
     "url": "pop.html",
     "bestKey": "mahato.v1.pop",
     "order": 2
@@ -22,6 +24,7 @@
     "name": "Face Twins",
     "tagline": "Trust your noodle.",
     "emoji": "🙃",
+    "image": "",
     "url": "match.html",
     "bestKey": "mahato.v1.match",
     "order": 3
@@ -31,6 +34,7 @@
     "name": "DRONE STRIKE",
     "tagline": "Aim. Zap. Repeat.",
     "emoji": "🛸",
+    "image": "",
     "url": "drone.html",
     "bestKey": "mahato.v1.drone",
     "order": 4
@@ -40,6 +44,7 @@
     "name": "Neta Run",
     "tagline": "Big promises. Tiny potholes.",
     "emoji": "🏃",
+    "image": "",
     "url": "neta.html",
     "bestKey": "mahato.v1.neta",
     "order": 5
@@ -49,8 +54,19 @@
     "name": "Mato Blaster",
     "tagline": "Swarm. Combo. Boss.",
     "emoji": "🚀",
+    "image": "",
     "url": "blaster.html",
     "bestKey": "mato_blaster_best",
     "order": 6
+  },
+  {
+    "id": "game-ac41db26-6296-43a0-93ff-a7133ae69d37",
+    "name": "ZZ TEST CARD — DELETE ME",
+    "tagline": "Temporary shared catalog verification",
+    "emoji": "🎮",
+    "image": "",
+    "url": "chai.html",
+    "bestKey": "",
+    "order": 7
   }
 ]
