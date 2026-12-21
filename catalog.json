@@ -58,5 +58,16 @@
     "url": "blaster.html",
     "bestKey": "mato_blaster_best",
     "order": 6
+  },
+  {
+    "id": "troll",
+    "name": "Troll Level",
+    "tagline": "Reach the door. Trust nothing.",
+    "emoji": "😈",
+    "image": "",
+    "url": "troll.html",
+    "bestKey": "mahato.v1.troll",
+    "genre": "platformer",
+    "order": 7
   }
 ]
