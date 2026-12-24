@@ -2,7 +2,7 @@
 
 /* Firebase player profiles and global best scores. No email or password. */
 (()=>{'use strict';
-const ids=['chai','pop','match','drone','neta','blaster','troll','puzzle'],pk='mahato.profile.v1',qk='mahato.global.queue.v1',game=document.body.dataset.game||location.pathname.split('/').pop().split('.')[0];
+const ids=['chai','pop','match','drone','neta','blaster','troll','puzzle','creator'],pk='mahato.profile.v1',qk='mahato.global.queue.v1',game=document.body.dataset.game||location.pathname.split('/').pop().split('.')[0];
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let profile=read(pk,null),ready=null,remote={},busy=false,offline=false;
 const sort=(g,a)=>a.filter(r=>r&&Number.isFinite(r.score)&&r.score>=0).sort((a,b)=>(g==='match'||g==='puzzle')?a.score-b.score:b.score-a.score).slice(0,10);
