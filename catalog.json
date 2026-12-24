@@ -80,5 +80,16 @@
     "bestKey": "mahato.v1.puzzle",
     "genre": "puzzle",
     "order": 8
+  },
+  {
+    "id": "teastack",
+    "name": "Tea Stack",
+    "tagline": "Drop. Stack. Sip.",
+    "emoji": "☕",
+    "image": "",
+    "url": "tea-stack.html",
+    "bestKey": "mahato.v1.teastack",
+    "genre": "arcade",
+    "order": 9
   }
 ]
