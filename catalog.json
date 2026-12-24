@@ -82,14 +82,14 @@
     "order": 8
   },
   {
-    "id": "teastack",
-    "name": "Tea Stack",
-    "tagline": "Drop. Stack. Sip.",
-    "emoji": "☕",
+    "id": "creator",
+    "name": "Creator Rise",
+    "tagline": "Record. Upgrade. Grow.",
+    "emoji": "🎬",
     "image": "",
-    "url": "tea-stack.html",
-    "bestKey": "mahato.v1.teastack",
-    "genre": "arcade",
+    "url": "creator.html",
+    "bestKey": "mahato.v1.creator",
+    "genre": "simulation",
     "order": 9
   }
 ]
