@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /games/{game}/scores/{uid} {
+      function valid() {
+        let d = request.resource.data;
+        return game in ['chai','pop','match','drone','neta','blaster','troll','puzzle']
+          && d.keys().hasAll(['name','score','avatar','updatedAt'])
+          && d.keys().hasOnly(['name','score','avatar','updatedAt'])
+          && d.name is string && d.name.matches('^[a-zA-Z0-9]{3,20}$')
+          && d.score is number && d.score >= (game == 'match' ? 6 : (game == 'puzzle' ? 1 : 0)) && d.score <= 1000000000
+          && d.avatar is string && d.avatar.size() <= 24000
+          && (d.avatar == '' || d.avatar.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$'))
+          && d.updatedAt == request.time;
+      }
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 10;
+      allow create: if request.auth != null && request.auth.uid == uid && valid();
+      allow update: if request.auth != null && request.auth.uid == uid && valid()
+        && (game in ['match','puzzle'] ? request.resource.data.score <= resource.data.score : request.resource.data.score >= resource.data.score);
+    }
+  }
+}
