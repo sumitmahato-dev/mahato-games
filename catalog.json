@@ -69,5 +69,16 @@
     "bestKey": "mahato.v1.troll",
     "genre": "platformer",
     "order": 7
+  },
+  {
+    "id": "puzzle",
+    "name": "Neon Grid",
+    "tagline": "Slide. Solve. Shine.",
+    "emoji": "▦",
+    "image": "",
+    "url": "puzzle.html",
+    "bestKey": "mahato.v1.puzzle",
+    "genre": "puzzle",
+    "order": 8
   }
 ]
