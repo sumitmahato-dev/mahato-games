@@ -80,16 +80,5 @@
     "bestKey": "mahato.v1.puzzle",
     "genre": "puzzle",
     "order": 8
-  },
-  {
-    "id": "creator",
-    "name": "Creator Rise",
-    "tagline": "Record. Upgrade. Grow.",
-    "emoji": "🎬",
-    "image": "",
-    "url": "creator.html",
-    "bestKey": "mahato.v1.creator",
-    "genre": "simulation",
-    "order": 9
   }
 ]
