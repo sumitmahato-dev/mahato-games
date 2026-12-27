@@ -80,5 +80,16 @@
     "bestKey": "mahato.v1.puzzle",
     "genre": "puzzle",
     "order": 8
+  },
+  {
+    "id": "japan",
+    "name": "Japan Horizon",
+    "tagline": "Tokyo → Fuji Coast",
+    "emoji": "🏎️",
+    "image": "",
+    "url": "japan.html",
+    "bestKey": "",
+    "genre": "racing",
+    "order": 9
   }
 ]
