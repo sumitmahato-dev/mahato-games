@@ -1,0 +1,93 @@
+!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Japan Horizon — First Drive</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07101d;font-family:Arial,sans-serif;touch-action:none}
+canvas{display:block;width:100vw;height:100vh}
+#hud{position:fixed;inset:0;pointer-events:none;color:white;text-shadow:0 2px 8px #000}
+#brand{position:absolute;top:14px;left:16px;font-weight:900;letter-spacing:2px;font-size:clamp(14px,3vw,22px)}
+#brand small{display:block;color:#ff4d75;font-size:10px;letter-spacing:4px;margin-top:3px}
+#speed{position:absolute;right:18px;top:12px;text-align:right;font-size:clamp(26px,7vw,46px);font-weight:900}
+#speed small{display:block;font-size:10px;letter-spacing:3px;color:#c9e8ff}
+#hint{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:12px;letter-spacing:2px;color:#e5f5ff;white-space:nowrap;opacity:.85}
+#controls{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;pointer-events:none}
+.pad{display:flex;gap:12px;pointer-events:auto}
+button{border:1px solid #ffffff66;background:#07152599;color:white;border-radius:18px;width:68px;height:68px;font-size:25px;font-weight:bold;backdrop-filter:blur(8px);touch-action:none}
+button:active{background:#ff315fbb;transform:scale(.96)}
+#gas{width:82px;height:82px;border-color:#ff557c;background:#9d173f99;font-size:13px;letter-spacing:1px}
+#brake{font-size:11px;letter-spacing:1px}
+#msg{position:fixed;bottom:112px;left:50%;transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:1px;text-shadow:0 2px 5px #000;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+ <div id="brand">JAPAN HORIZON <small>ULTIMATE DRIVE · FIRST BUILD</small></div>
+ <div id="speed">000<small>KM/H</small></div>
+ <div id="hint">TOKYO → FUJI COAST HIGHWAY</div>
+</div>
+<div id="controls">
+ <div class="pad"><button id="left">◀</button><button id="right">▶</button></div>
+ <div class="pad"><button id="brake">BRAKE</button><button id="gas">GAS</button></div>
+</div>
+<div id="msg">HOLD ◀ ▶ TO STEER · HOLD GAS TO ACCELERATE</div>
+<script>
+const c=document.getElementById('game'),ctx=c.getContext('2d');
+let W,H,dpr,steer=0,throttle=0,braking=0,speed=0,dist=0,curve=0,shake=0;
+function resize(){dpr=Math.min(devicePixelRatio||1,1.7);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function hold(id,down,up){let b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();down()});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();up()}))}
+hold('left',()=>steer=-1,()=>{if(steer===-1)steer=0});hold('right',()=>steer=1,()=>{if(steer===1)steer=0});
+hold('gas',()=>throttle=1,()=>throttle=0);hold('brake',()=>braking=1,()=>braking=0);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')steer=-1;if(e.key==='ArrowRight'||e.key==='d')steer=1;if(e.key==='ArrowUp'||e.key==='w')throttle=1;if(e.key==='ArrowDown'||e.key==='s')braking=1});
+addEventListener('keyup',e=>{if(['ArrowLeft','a','ArrowRight','d'].includes(e.key))steer=0;if(['ArrowUp','w'].includes(e.key))throttle=0;if(['ArrowDown','s'].includes(e.key))braking=0});
+function poly(points,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(...points[0]);for(let p of points.slice(1))ctx.lineTo(...p);ctx.closePath();ctx.fill()}
+function line(x1,y1,x2,y2,color,width=2){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function draw(){
+ let dt=1/60;speed=Math.max(0,Math.min(240,speed+(throttle?52:0)-(braking?115:18))*dt);
+ dist+=speed*dt*.22;let t=performance.now()/1000;
+ let sky=ctx.createLinearGradient(0,0,0,H*.68);sky.addColorStop(0,'#07152f');sky.addColorStop(.55,'#244e78');sky.addColorStop(1,'#f7a47f');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // distant Fuji silhouette
+ let fx=W*.72,fy=H*.43;
+ poly([[fx-W*.31,fy+H*.08],[fx-W*.08,fy-H*.17],[fx-W*.025,fy-H*.10],[fx+W*.06,fy-H*.29],[fx+W*.12,fy-H*.13],[fx+W*.30,fy+H*.08]],'#536b86');
+ poly([[fx-W*.08,fy-H*.17],[fx-W*.025,fy-H*.10],[fx+W*.06,fy-H*.29],[fx+W*.12,fy-H*.13],[fx+W*.06,fy-H*.19],[fx+W*.025,fy-H*.15],[fx,fy-H*.22]],'#d9e7ef');
+ // skyline
+ for(let i=0;i<18;i++){let x=i*W/17,y=H*.48+(i%4)*5,bh=H*(.04+(i*7%9)/100);ctx.fillStyle=i%3?'#172d48':'#203d5d';ctx.fillRect(x,y-bh,W/28,bh);for(let wy=y-bh+8;wy<y-5;wy+=12)for(let wx=x+5;wx<x+W/28-3;wx+=9){ctx.fillStyle=(i+wy|0)%3?'#ffbf77':'#78d9ff';ctx.fillRect(wx,wy,3,4)}}
+ // roadside landscape
+ ctx.fillStyle='#193c3b';ctx.fillRect(0,H*.49,W,H*.51);
+ let horizon=H*.49, bottom=H*1.08, center=W*.5+steer*W*.11;
+ // road perspective trapezoid
+ poly([[center-W*.075,horizon],[center+W*.075,horizon],[W*.98,bottom],[W*.02,bottom]],'#343b46');
+ // shoulder
+ poly([[center-W*.095,horizon],[center-W*.075,horizon],[W*.02,bottom],[0,bottom]],'#d6d0c3');
+ poly([[center+W*.075,horizon],[center+W*.095,horizon],[W,bottom],[W*.98,bottom]],'#d6d0c3');
+ // roadside rails and lane markings with moving dashes
+ for(let i=0;i<22;i++){let p=((i/22+(dist*.018)%1)%1),y=horizon+(p*p)*(H*.64),x=center+(W*.5-center)*p*p;let dash=4+p*25;
+  if(i%2===0){line(x-W*.5*p,y,x-W*.5*p+dash,y,'#f4f4e9',1+p*2);line(x+W*.5*p-dash,y,x+W*.5*p,y,'#f4f4e9',1+p*2)}
+  if(i%3===0){let s=3+p*20;line(x-W*.16*p,y,x-W*.16*p,y-s,'#f3d9a1',1+p*2);line(x+W*.16*p,y,x+W*.16*p,y-s,'#f3d9a1',1+p*2)}
+ }
+ // cherry blossom trees / lamps
+ for(let i=0;i<12;i++){let p=((i/12+(dist*.006)%1)%1),y=horizon+p*p*H*.56,s=8+p*38,x=center+(i%2?1:-1)*(W*.12+p*W*.44);
+  ctx.fillStyle='#302b32';ctx.fillRect(x-s*.08,y-s*.65,s*.16,s*.8);
+  ctx.fillStyle='#ffb8d0';ctx.beginPath();ctx.arc(x,y-s*.8,s*.48,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffd9e5';ctx.beginPath();ctx.arc(x-s*.25,y-s*.95,s*.2,0,Math.PI*2);ctx.fill();
+ }
+ // car shadow and sporty rear view car
+ let carX=W*.5+steer*W*.17,carY=H*.79,carW=Math.min(W*.25,112),carH=carW*.72;
+ ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(carX,carY+carH*.38,carW*.65,carH*.2,0,0,Math.PI*2);ctx.fill();
+ poly([[carX-carW*.48,carY],[carX-carW*.38,carY-carH*.48],[carX-carW*.2,carY-carH*.68],[carX+carW*.2,carY-carH*.68],[carX+carW*.4,carY-carH*.45],[carX+carW*.48,carY]],'#b90f37');
+ poly([[carX-carW*.28,carY-carH*.48],[carX-carW*.17,carY-carH*.65],[carX+carW*.17,carY-carH*.65],[carX+carW*.29,carY-carH*.47]],'#182d40');
+ poly([[carX-carW*.42,carY-carH*.08],[carX-carW*.32,carY-carH*.37],[carX+carW*.32,carY-carH*.37],[carX+carW*.42,carY-carH*.08]],'#e52a4c');
+ ctx.fillStyle='#ffecb0';ctx.fillRect(carX-carW*.39,carY-carH*.13,carW*.13,carH*.08);ctx.fillRect(carX+carW*.26,carY-carH*.13,carW*.13,carH*.08);
+ ctx.fillStyle='#ff315c';ctx.fillRect(carX-carW*.38,carY-carH*.02,carW*.16,carH*.07);ctx.fillRect(carX+carW*.22,carY-carH*.02,carW*.16,carH*.07);
+ line(carX-carW*.42,carY-carH*.02,carX+carW*.42,carY-carH*.02,'#252b35',3);
+ ctx.fillStyle='#111';ctx.fillRect(carX-carW*.43,carY-carH*.08,carW*.09,carH*.22);ctx.fillRect(carX+carW*.34,carY-carH*.08,carW*.09,carH*.22);
+ document.getElementById('speed').innerHTML=String(Math.round(speed)).padStart(3,'0')+'<small>KM/H</small>';
+ requestAnimationFrame(draw)
+}
+draw();
+</script>
+</body></html>
